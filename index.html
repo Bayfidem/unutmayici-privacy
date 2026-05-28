@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unutmayıcı - Gizlilik Politikası</title>
+<style>
+  :root {
+    --primary: #1F8FE5;
+    --bg: #ffffff;
+    --fg: #1A1F2E;
+    --muted: #6B7280;
+    --border: #EFEFF4;
+    --card: #F7F8FA;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    color: var(--fg);
+    background: var(--bg);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+  h1 { font-size: 2rem; margin-bottom: 4px; }
+  h2 { font-size: 1.3rem; margin-top: 36px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.05rem; margin-top: 24px; }
+  p, li { color: #2c3340; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+  .meta strong { color: var(--fg); }
+  .hero {
+    background: linear-gradient(135deg, #E3F0FE, #FCE7F1);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 32px;
+  }
+  .hero h1 { margin: 0; color: var(--primary); }
+  .hero p { margin: 8px 0 0; color: #3D4458; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { background: var(--card); font-weight: 600; }
+  code { background: var(--card); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  ul { padding-left: 22px; }
+  .pill {
+    display: inline-block;
+    background: var(--card);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Unutmayıcı — Gizlilik Politikası</h1>
+  <p>Türkçe sesli görev asistanın senin verilerine nasıl davranır.</p>
+</div>
+
+<p class="meta">
+  <strong>Son güncelleme:</strong> 28 Mayıs 2026 &nbsp;·&nbsp;
+  <strong>Geliştirici:</strong> Bayram Çelik &nbsp;·&nbsp;
+  <strong>İletişim:</strong> <a href="mailto:bayramcelik3@gmail.com">bayramcelik3@gmail.com</a>
+</p>
+
+<p>
+  Unutmayıcı ("uygulama") senin Türkçe sesli komutla görev, randevu ve hatırlatma yönetmeni
+  sağlayan bir mobil asistandır. Bu belge uygulamanın hangi verileri topladığını, nasıl
+  kullandığını ve haklarını açıklar.
+</p>
+
+<p>
+  KVKK (6698 sayılı Kişisel Verilerin Korunması Kanunu) ve GDPR kapsamında veri sorumlusu
+  yukarıda belirtilen geliştiricidir.
+</p>
+
+<h2>1. Topladığımız Veriler</h2>
+
+<h3>a) Hesap bilgileri</h3>
+<p>Google ile giriş yaptığında <strong>Firebase Authentication</strong> üzerinden şunlar saklanır:</p>
+<ul>
+  <li>Görünen ad (Google profilinden)</li>
+  <li>E-posta adresi</li>
+  <li>Google hesabınızın benzersiz ID'si (UID)</li>
+</ul>
+<p>Şifreni Google yönetir; biz şifrenize erişmeyiz.</p>
+
+<h3>b) Görev verileri</h3>
+<p>Senin sesli/yazılı oluşturduğun her görev şunları içerir:</p>
+<ul>
+  <li>Başlık, kategori (fatura/randevu/etkinlik vb.), tarih, saat, öncelik</li>
+  <li>Ham metin (sesli komut transkripti)</li>
+  <li>Hatırlatma zamanları</li>
+  <li>Opsiyonel: konum tetikleyicisi (sadece sen seçersen)</li>
+</ul>
+<p>Bu veriler <strong>Cloud Firestore</strong>'da kullanıcı kimliğine bağlı olarak saklanır.
+Sadece sen ve atadığın aile/grup üyeleri görebilir.</p>
+
+<h3>c) Sesli komut işleme</h3>
+<p>Konuştuğunda ses Android cihazının yerleşik <code>SpeechRecognizer</code>'ı ile <strong>metne çevrilir</strong>
+(Google servisi). Ardından metin DeepSeek AI veya OpenAI servisine gönderilip tarih/saat/niyet
+çıkarımı yapılır. <strong>Ses kaydı saklanmaz</strong>, sadece transkript görev içinde tutulur.</p>
+
+<h3>d) Hesap Cetveli / Defter verileri</h3>
+<p>Sesli ya da yazılı eklediğin para hareketleri (gelir/gider) ve notlar Firestore'da
+<code>users/{uid}/transactions</code> altında saklanır. Sadece sen erişebilirsin.</p>
+
+<h3>e) Konum (opsiyonel)</h3>
+<ul>
+  <li>"Markete gelince hatırlat" gibi konum tetikleyici görev oluşturduğunda cihazın <strong>konumu</strong> alınır</li>
+  <li>Hava durumu özelliği açıkken cihazın <strong>enlem/boylam</strong>'ı OpenWeatherMap'e gönderilir (kim olduğun gönderilmez)</li>
+</ul>
+<p>Konum izni vermezsen bu özellikler kapalı kalır, uygulama çalışmaya devam eder.</p>
+
+<h3>f) Bildirim için cihaz token'ı (FCM)</h3>
+<p>Push bildirimleri gönderebilmek için Firebase Cloud Messaging token'ı profil belgenize yazılır.</p>
+
+<h2>2. Verilerin Nasıl Kullanılır</h2>
+<table>
+  <thead><tr><th>Veri</th><th>Amaç</th></tr></thead>
+  <tbody>
+    <tr><td>Görevler</td><td>Sana hatırlatma göndermek, ana ekranda göstermek</td></tr>
+    <tr><td>Sesli komut metni</td><td>Görev/hareket oluşturmak için DeepSeek/OpenAI'a tek seferlik gönderim</td></tr>
+    <tr><td>Hesap hareketleri</td><td>Cüzdan/Defter ekranında listelemek, ay sonu özet</td></tr>
+    <tr><td>Konum</td><td>Geofence tetikleyici / hava durumu uyarısı</td></tr>
+    <tr><td>FCM token</td><td>Bildirim göndermek</td></tr>
+    <tr><td>Hesap bilgileri</td><td>Hesabını tanımak, aile gruplarına davet etmek</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Üçüncü Taraf Hizmetler</h2>
+<ul>
+  <li><strong>Firebase (Google)</strong> — Authentication, Firestore, Cloud Functions, FCM &nbsp;
+    <a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+  <li><strong>DeepSeek AI</strong> — Sesli komutun metin işleme (Türkçe NLP). Komut metni gönderilir, yanıt alınır, saklanmaz.</li>
+  <li><strong>OpenAI</strong> (yedek) — DeepSeek yanıt vermezse fallback. Aynı politika.</li>
+  <li><strong>OpenWeatherMap</strong> — Hava durumu (opsiyonel). Sadece koordinat gönderilir.</li>
+  <li><strong>Picovoice Porcupine</strong> — Wake word ("Hey Asistan") tamamen cihaz üzerinde çalışır, hiçbir veri buluta gitmez.</li>
+  <li><strong>Google Play Billing</strong> — Premium abonelik satın alma.</li>
+</ul>
+
+<h2>4. Veri Saklama Süresi</h2>
+<ul>
+  <li>Aktif hesap süresince tüm görevlerin saklanır</li>
+  <li>Hesabını sildiğinde tüm verilerin <strong>30 gün içinde</strong> Firestore'dan silinir</li>
+  <li>Tamamlanan görevler "Yıl Sonu Özeti" için yıl sonuna kadar tutulur</li>
+</ul>
+
+<h2>5. Verilerin Paylaşımı</h2>
+<p>Verilerin <strong>satılmaz, reklam için kullanılmaz</strong>. Sadece şu durumlarda paylaşılır:</p>
+<ul>
+  <li>Sen aile grubuna görev atadığında → atanan kişi görür</li>
+  <li>Yasal zorunluluk (mahkeme kararı) durumunda</li>
+</ul>
+
+<h2>6. Haklarınız (KVKK Madde 11 / GDPR)</h2>
+<p>İstediğin zaman şunları yapabilirsin:</p>
+<ul>
+  <li><strong>Erişim</strong>: Hangi verileri tuttuğumuzu öğrenmek</li>
+  <li><strong>Düzeltme</strong>: Yanlış veriyi düzeltmek</li>
+  <li><strong>Silme</strong>: Hesabını ve verilerini tamamen silmek (uygulama içi Profil → Hesabı Sil)</li>
+  <li><strong>Taşıma</strong>: Tüm görev verilerini JSON olarak indirmek</li>
+  <li><strong>İtiraz</strong>: Veri işlemeye itiraz etmek</li>
+</ul>
+<p>Bu hakları kullanmak için <a href="mailto:bayramcelik3@gmail.com">bayramcelik3@gmail.com</a>
+adresine yazabilirsin. 30 gün içinde yanıt verilir.</p>
+
+<h2>7. Çocukların Gizliliği</h2>
+<p>Uygulama <strong>13 yaş altı</strong> için tasarlanmamıştır. 13 yaş altıysan kullanma; bu yaşta
+olduğunu öğrenirsek hesabını sileriz.</p>
+
+<h2>8. Güvenlik</h2>
+<ul>
+  <li>Tüm veri trafiği HTTPS ile şifrelenir</li>
+  <li>Firestore Security Rules ile yalnızca kendi verilerine erişebilirsin</li>
+  <li>API anahtarları cihazda saklanmaz; sunucu üzerinden çağrılır</li>
+</ul>
+
+<h2>9. Değişiklikler</h2>
+<p>Bu politika güncellenirse uygulama içi bildirim ile haberin olur. Önemli değişikliklerde
+tekrar onay isteriz.</p>
+
+<div class="footer">
+  <p>
+    <span class="pill">v1.0</span>
+    <span class="pill">28 Mayıs 2026</span>
+    <span class="pill">Türkiye</span>
+  </p>
+  <p>Sorun, talep veya şikayet için: <a href="mailto:bayramcelik3@gmail.com">bayramcelik3@gmail.com</a></p>
+</div>
+
+</body>
+</html>
